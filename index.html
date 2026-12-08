@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EduTech Tirtoyudo | Solusi Digital &amp; Perlengkapan Berkualitas</title>
+<meta name="description" content="Toko perlengkapan sekolah, percetakan ID card dan lanyard, serta jasa digital di Tirtoyudo, Kabupaten Malang. Pesan mudah lewat WhatsApp.">
+<meta name="theme-color" content="#062B59">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EduTech Tirtoyudo">
+<meta property="og:description" content="Solusi Digital &amp; Perlengkapan Berkualitas. Perlengkapan sekolah, percetakan, dan jasa digital di Tirtoyudo, Kabupaten Malang.">
+<meta property="og:image" content="/icon-512.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #F5F8FC; }
+  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  #wait { position: fixed; inset: 0; display: grid; place-items: center; font: 600 15px system-ui, sans-serif; color: #062B59; text-align: center; padding: 24px; }
+  #wait img { width: 72px; height: 72px; display: block; margin: 0 auto 14px; border-radius: 16px; }
+  #wait a { color: #0756A5; }
+</style>
+</head>
+<body>
+<div id="wait">
+  <div>
+    <img src="/icon-512.png" alt="">
+    <span id="msg">Memuat toko EduTech Tirtoyudo...</span>
+    <noscript><br>Aktifkan JavaScript di browser Anda untuk membuka toko.</noscript>
+  </div>
+</div>
+<iframe id="app" title="EduTech Tirtoyudo" allow="clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+<script>
+  // URL aplikasi web Apps Script toko (berakhiran /exec). Ganti bila URL berubah.
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyTNmnYm1CKhmRErZzCZzSR325mQuaqKlS75cFv5O8ydqwG7qtM2kKhIfHtsl0KUSJzOA/exec';
+
+  (function () {
+    var frame = document.getElementById('app');
+    var msg = document.getElementById('msg');
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(APPS_SCRIPT_URL)) {
+      msg.textContent = 'Alamat toko belum diatur. Isi APPS_SCRIPT_URL di index.html dengan URL aplikasi web Apps Script (berakhiran /exec).';
+      return;
+    }
+    frame.addEventListener('load', function () {
+      frame.hidden = false;
+      document.getElementById('wait').hidden = true;
+    });
+    frame.src = APPS_SCRIPT_URL;
+    setTimeout(function () {
+      if (frame.hidden) {
+        msg.innerHTML = 'Toko belum terbuka. Periksa koneksi internet Anda, atau <a href="' + APPS_SCRIPT_URL + '">buka toko langsung</a>.';
+      }
+    }, 15000);
+  })();
+</script>
+</body>
+</html>
